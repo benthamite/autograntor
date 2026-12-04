@@ -30,7 +30,7 @@ Scott's instructions, using this repo:
    /plugin marketplace add benthamite/autograntor
    /plugin install grant-adversarial-estimate-v2@autograntor
    ```
-   In the Claude apps, give Claude `upstream/autograntor_skill.zip` and ask it to install the skill.
+   The plugin has no version number, so Claude Code tracks this repo's commits. Run `/plugin marketplace update autograntor` to get the latest. In the Claude apps, give Claude `upstream/autograntor_skill.zip` and ask it to install the skill.
 2. Start a new session with Opus 5.5 at medium effort.
 3. Paste [`prompts/replication.md`](prompts/replication.md) and fill in the grant name and amounts. Attach the milestones spreadsheet, the PERCYs document, the Common Law and the grant proposal (the originals in `upstream/` or the Markdown in `docs/`).
 4. If you have a FutureSearch account connected, append [`prompts/futuresearch-addition.md`](prompts/futuresearch-addition.md).
