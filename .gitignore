@@ -1,2 +1,7 @@
 # Override the global gitignore (.claude*) so the plugin manifests are tracked.
 !.claude-plugin/
+
+# Local agent notes and session logs (this repo is public).
+/logs/
+/CLAUDE.md
+/AGENTS.md
