@@ -1,0 +1,2 @@
+# Override the global gitignore (.claude*) so the plugin manifests are tracked.
+!.claude-plugin/

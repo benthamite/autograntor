@@ -1,0 +1,86 @@
+category,entry,who_status,when,base_value,adjusted_value
+Political,"Plan A-style US–China pause treaty (verified halt on new frontier training, declared compute, mutually assured compute destruction) [ANCHOR]",Proposed,AI Futures Project 'AI 2040: Plan A',1000000,1000000
+Political,"US–China verification regime without a pause (declared compute, inspections, inference-only checks)",Proposed,Not on any official agenda,200000,200000
+Political,US federal licensing / pre-deployment approval for frontier models,Proposed,No bill with momentum,120000,120000
+Political,"Federal standby authority to pause frontier training, plus compute tracking to make it enforceable",Proposed,Not introduced,150000,150000
+Political,International compute registry with hardware-enabled mechanisms on frontier chips,Proposed,Research stage,120000,120000
+Political,"Federal frontier transparency law (public model specs, safety cases, capability disclosure, incident reporting)",Proposed,Preemption drafts would instead weaken state versions,50000,50000
+Political,Standing US–China government channel on frontier AI risk,Proposed,Only one-off statements so far,30000,30000
+Political,Mandatory government pre-deployment testing of frontier models (CAISI),Proposed,Testing is voluntary today,50000,50000
+Political,Government alignment/control research program over $1B/year,Proposed,Not funded at this scale,50000,50000
+Political,"Legal requirements against AI-enabled power grabs (public model specs, no secret loyalties, limits on government use)",Proposed,Not introduced,50000,50000
+Political,Restore presumption-of-denial export controls on frontier AI chips to China,Reversed,"BIS moved H200-class chips to case-by-case review, effective Jan 2026",40000,40000
+Political,Mandatory high security (SL4+) for frontier model weights,Proposed,Voluntary lab frameworks only,70000,70000
+Political,Federal AI whistleblower protection law,In progress,Introduced 2025 as far as I know; status not verified this session,20000,20000
+Political,Chip Security Act (location verification on exported AI chips),In progress,"Passed House Foreign Affairs Committee 42–0, March 2026; no floor vote yet",16000,16000
+Political,Senate strips 10-year moratorium on state AI laws from the reconciliation bill,Happened,"July 2025, 99–1 vote",20000,20000
+Political,EU AI Act obligations for general-purpose models plus the Code of Practice safety chapter,Happened,"In force from Aug 2, 2025; unchanged by the 2026 omnibus",20000,20000
+Political,California SB 53 (Transparency in Frontier AI Act),Happened,Signed Sept 2025; in force,25000,25000
+Political,"Defeat federal preemption of state AI laws in 2026 (Great American AI Act draft, EO 14365 litigation)",In progress,Discussion draft stalled since June 2026; DOJ task force active,24000,24000
+Political,New York RAISE Act,Happened,"Signed Dec 2025; amended March 2026 to track SB 53; effective Jan 1, 2027",8000,8000
+Political,UN Independent International Scientific Panel on AI and Global Dialogue,Happened,"Established by UN General Assembly, Aug 2025 (as far as I know)",5000,5000
+Alignment,"Problem framing: orthogonality, instrumental convergence, corrigibility, the sharp left turn",Eliezer Yudkowsky and MIRI,2001–2023,60000,60000
+Alignment,"ELK, iterated amplification and related conceptual agendas",Paul Christiano (ARC),2016–2024,15000,15000
+Alignment,"RLHF: deep reinforcement learning from human preferences, scaled up in InstructGPT","Christiano, Leike et al.; OpenAI",2017–2022,10000,10000
+Alignment,"Circuits program: reverse-engineering networks, induction heads","Chris Olah and collaborators (Distill, Anthropic)",2020–2022,20000,20000
+Alignment,Superposition and sparse autoencoders (dictionary learning),Anthropic interpretability team,2022–2024,15000,15000
+Alignment,"Constitutional AI, model specs and character training",Anthropic (Bai et al.); OpenAI model spec,2022–2025,15000,15000
+Alignment,AI control: safety even if the model is scheming,"Redwood Research (Greenblatt, Shlegeris et al.)",2023–present,45000,45000
+Alignment,Model organisms of misalignment: sleeper agents and alignment faking,"Anthropic and Redwood (Hubinger, Greenblatt et al.)",2024,25000,25000
+Alignment,"Risks from Learned Optimization (mesa-optimization, deceptive alignment)",Hubinger et al.,2019,20000,20000
+Alignment,Chain-of-thought monitorability,OpenAI (Baker et al.) and a multi-lab position paper,2025,18000,18000
+Alignment,Attribution graphs / circuit tracing ('Biology of a Large Language Model'),Anthropic interpretability team,2025,12000,12000
+Alignment,Emergent misalignment,"Betley, Evans et al.; OpenAI follow-ups",2025,9000,9000
+Alignment,"Representation engineering, steering vectors and persona vectors",Zou et al.; Turner et al.; Chen et al.,2023–2025,7000,7000
+Alignment,J-Lens / global workspace paper,Anthropic,July 2026,4000,4000
+Alignment,Persona selection model and inoculation prompting,"Anthropic (Marks, Lindsey, Olah) and others",2025–2026,5000,5000
+Alignment,Debate and scalable oversight,"Irving, Christiano, Amodei; later empirical work",2018–2025,12000,12000
+Alignment,Alignment auditing: hidden-objective games and auditing agents,Anthropic (Marks et al.),2025,10000,10000
+Alignment,Natural abstractions and selection theorems,John Wentworth,2019–present,2000,2000
+Alignment,Weak-to-strong generalization,OpenAI Superalignment (Burns et al.),2023,6000,6000
+Alignment,Learning-theoretic agenda / infra-Bayesianism,Vanessa Kosoy,2019–present,1200,1200
+Community,LessWrong and the Sequences (with Overcoming Bias),"Eliezer Yudkowsky, Robin Hanson",2006–2009,120000,120000
+Community,"Founding of effective altruism (Giving What We Can, CEA, the EA framework)","Toby Ord, Will MacAskill and others",2009–2012,100000,100000
+Community,"80,000 Hours career advice, AI-focused since about 2017","80,000 Hours",2011–present,40000,40000
+Community,Harry Potter and the Methods of Rationality,Eliezer Yudkowsky,2010–2015,15000,15000
+Community,Slate Star Codex / Astral Codex Ten as a community hub,Scott Alexander,2013–present,15000,15000
+Community,MATS (ML Alignment & Theory Scholars),MATS team,2021–present,25000,25000
+Community,LessWrong 2.0 revival and the Alignment Forum,Lightcone Infrastructure (Habryka et al.),2017–present,20000,20000
+Community,CFAR workshops and alumni network,Center for Applied Rationality,2012–2020,5000,5000
+Community,EA Global and EAGx conferences,CEA,2013–present,10000,10000
+Community,BlueDot Impact courses (AI Safety Fundamentals),BlueDot Impact,2021–present,10000,10000
+Community,"Small-grant ecosystem (Long-Term Future Fund, SFF and similar)","EA Funds, Survival and Flourishing Fund and others",2017–present,30000,30000
+Community,Lighthaven,Lightcone Infrastructure,2023–2025,9000,9000
+Community,University AI safety student groups,"Harvard AISST, MIT AI Alignment and many others",2022–present,8000,8000
+Community,Constellation (Berkeley research center),Constellation,2022–present,12000,12000
+Community,Berkeley rationalist hub and group houses,Community-organized,2012–present,15000,15000
+Community,"Summer research fellowships (SERI, ERA, CHERI, PIBBSS and similar)",Various,2021–present,10000,10000
+Community,LISA (London Initiative for Safe AI),LISA,2023–present,3000,3000
+Community,AI Safety Camp,AI Safety Camp,2018–present,4000,4000
+Community,SSC/ACX meetups worldwide,Local organizers,2016–present,2500,2500
+Community,Manifest and the Manifold community,Manifold,2022–present,1000,1000
+Social shift,Geoffrey Hinton leaves Google and warns publicly about extinction risk,Geoffrey Hinton,May 2023,20000,20000
+Social shift,Yoshua Bengio speaks out and reorients his work toward safety,Yoshua Bengio,2023,15000,15000
+Social shift,"Frontier safety frameworks adopted across labs (RSPs, Preparedness, Frontier Safety Framework, Seoul commitments)","Anthropic, OpenAI, Google DeepMind, then about 16 companies at Seoul",2023–2024,15000,15000
+Social shift,Governments found AI Safety Institutes,"UK, US, then a dozen more",Nov 2023 onward,27000,27000
+Social shift,AI 2027 scenario goes mainstream,AI Futures Project,Apr 2025,18000,18000
+Social shift,Bletchley Declaration,28 countries including the US and China,Nov 2023,8000,8000
+Social shift,"If Anyone Builds It, Everyone Dies becomes a bestseller",Yudkowsky and Soares,Sept 2025,15000,15000
+Social shift,"AI risk concern becomes bipartisan, including on the populist right","Hawley, Bannon and others",2024–2026,30000,30000
+Social shift,CAIS Statement on AI Risk,Center for AI Safety; lab CEOs and hundreds of researchers,May 2023,16000,16000
+Social shift,Chinese and Western scientists agree on red lines (IDAIS dialogues),"Andrew Yao, Bengio, Hinton, Zhang Ya-Qin and others",2023–2024,9000,9000
+Social shift,International AI Safety Report,"Chaired by Yoshua Bengio, 30+ countries",Jan 2025,5000,5000
+Social shift,Statement on Superintelligence (call to prohibit development until there is scientific consensus and public buy-in),Future of Life Institute; very broad signatories,Oct 2025,8000,8000
+Social shift,FLI 'pause giant AI experiments' letter,"Future of Life Institute; Musk, Wozniak, many researchers",Mar 2023,7000,7000
+Social shift,OpenAI safety departures and the 'right to warn' letter,"Jan Leike, Ilya Sutskever, current and former employees",May–June 2024,8000,8000
+Social shift,Lab CEOs acknowledge extinction risk in Senate testimony,Sam Altman and others,May 2023,8000,8000
+Social shift,Hinton's Nobel Prize amplifies his warnings,Nobel Committee / Geoffrey Hinton,Oct 2024,6000,6000
+Social shift,Expert surveys show substantial extinction estimates (AI Impacts),AI Impacts,2022–2023,8000,8000
+Social shift,White House voluntary commitments,"Seven, then fifteen companies",July 2023,5000,5000
+Social shift,Pope Leo XIV makes AI a signature issue,Pope Leo XIV,2025,4000,4000
+Social shift,OpenAI board crisis,OpenAI board,Nov 2023,-7000,-7000
+Generic: PERCYs,One million PERCYs,Any persuasion grant,Per million,1200,1200
+Generic: $1B to grantmaker,"$1B given to a grantmaker like CG or SFF, spent in their usual way",Any large donation,One-time,20000,20000
+Generic: researcher-year,One extra alignment-researcher-year (marginal MATS graduate),Research and training grants,Per year,50,50
+Generic: policy-year,"One person-year of a skilled, safety-minded professional in a government AI role",Policy pipeline grants,Per year,100,100
+Generic: lab point,"OpenAI or Anthropic becomes 1 point more alignment-pilled (0 = NVIDIA, 100 = Anthropic)",Lab-facing grants,Per point,3000,3000
