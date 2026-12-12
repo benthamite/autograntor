@@ -48,7 +48,15 @@ Without a Project, Scott's advice is to put the `claude/` folder in the working 
    There is no claude.ai Project here. The standard documents are in claude/ in the working directory: read them with local reads instead of project_read, and save there whatever the skill says to save to the Project.
    ```
 
-A full run in Claude Code has not been tested from this repo. What has been checked is that the plugin installs, and that `simulate.py`, `mean_range.py` and `fetch_manifund.py` pass the checks in the skill's setup step. The run records the skill saves under `bundle/` (briefs, ledgers, reports) are git-ignored, because they hold applicant information.
+One full run has been done this way, on 11 December 2026, on a Manifund listing at four grant sizes. The session worked in `bundle/` and followed `SKILL.md` as coordinator; the skill was not started through the installed plugin, which was only checked to install. The pre-pass, both estimators and the judge finished, the agreement test passed, so the critique round did not run, and the whole run took about 40 minutes. What to expect:
+
+- **No FutureSearch.** None was connected, so the pre-pass listed the forecast questions it would have asked and the run went on without them.
+- **Subagents get the skill's text from the coordinator.** They do not load the skill themselves. In that run the coordinator copied the relevant sections of `SKILL.md` into files for them to read.
+- **The pre-pass did not read every always-read document.** It skipped the milestone files and some proposed rulings, saying it did not need them.
+- **The simulator ignores the execution factor on charge rows**, although the skill says overlap rows carry it. One estimator and the judge scaled those rows by hand; the other estimator did not.
+- **The last step was left out on purpose.** The skill adds new Proposed rulings and milestones to `bundle/claude/`. The run listed them in its report instead, so that Scott's files stayed unchanged.
+
+The run records the skill saves under `bundle/` (briefs, ledgers, reports) are git-ignored, because they hold applicant information.
 
 The skill needs:
 
