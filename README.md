@@ -1,43 +1,80 @@
 # Autograntor
 
-A mirror of the files Scott Alexander released with [Towards the Autograntor](https://www.lesswrong.com/posts/Sfkv6JF2ozmAkggKu/towards-the-autograntor) (LessWrong, 1 November 2026). It is arranged so Claude Code can install the skill directly.
+A mirror of Scott Alexander's Autograntor, arranged so Claude Code can install the skill directly. It holds two releases:
 
-The Autograntor is Scott's LLM pipeline for forecasting the value of AI safety grants in "utility points". A US–China pause on the lines of the AI Futures Project's Plan A is worth 1,000,000 points. It has four parts: a milestones list, a FutureSearch connector, a PERCYs (persuasion-year) module and a "Common Law" of edge-case rulings. A Claude Code skill runs it.
+- **The bundle of 11 December 2026** (`bundle/`), which Scott sent for this repository. It is the current version, and the one the plugin installs.
+- **The files of 1 November 2026** (`upstream/`), which Scott linked from [Towards the Autograntor](https://www.lesswrong.com/posts/Sfkv6JF2ozmAkggKu/towards-the-autograntor) (LessWrong). The bundle supersedes them.
 
-**This is not Scott's repository.** Everything under `upstream/`, the skill, the plugin manifest and the prompts are his work, copied unchanged from the links in his post. No license has been granted, so this repo has no LICENSE file. The converted documents in `docs/`, the marketplace manifest, the update script and this README were added here.
+The Autograntor is Scott's LLM pipeline for forecasting the value of AI safety grants in "utility points". A US–China pause on the lines of the AI Futures Project's Plan A is worth 1,000,000 points. A grant goes through a pre-pass that fixes the facts, two independent estimators, a critique round if they diverge, and a judge. They work from a list of milestone weights, a PERCYs (persuasion-year) module, a "Common Law" of edge-case rulings and a Monte Carlo simulator.
+
+**This is not Scott's repository.** Everything under `bundle/` and `upstream/`, and the prompts in `prompts/`, are his work, unchanged. No license has been granted, so this repo has no LICENSE file. The marketplace manifest, the update script and this README were added here.
 
 ## Contents
 
-| Path                                                                          | What it is                                                                                      |
-|:------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------|
-| `upstream/`                                                                   | Scott's four files exactly as downloaded, with `SHA256SUMS`                                     |
-| `skills/grant-adversarial-estimate-v2/SKILL.md`, `.claude-plugin/plugin.json` | The skill and plugin manifest, unpacked unchanged from `upstream/autograntor_skill.zip`         |
-| `.claude-plugin/marketplace.json`                                             | Added here, so Claude Code can install the skill from this repo                                 |
-| `docs/milestones.md`, `docs/milestones.csv`                                   | The 85 milestones and their point values, from the spreadsheet                                  |
-| `docs/percys.md`                                                              | The PERCYs module (v3.7, compact)                                                               |
-| `docs/common-law.md`                                                          | The Common Law, version 2026-10-18.2 (rulings CL-1 to CL-62)                                    |
-| `prompts/`                                                                    | Scott's replication prompt, the optional FutureSearch paragraph, and the prompt he uses himself |
-| `scripts/update-upstream.py`                                                  | Downloads Scott's files again and regenerates everything derived from them                      |
+| Path                                                   | What it is                                                                                                                                                                 |
+|:-------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `bundle/`                                              | Scott's bundle of 11 December 2026, unpacked unchanged from the zip in `upstream/`                                                                                         |
+| `bundle/README.md`, `bundle/CHANGELOG.md`              | Scott's description of the bundle, and his list of changes since 1 November                                                                                                |
+| `bundle/skills/grant-adversarial-estimate-v2/SKILL.md` | The skill: the pipeline's instructions                                                                                                                                     |
+| `bundle/claude/`                                       | What the skill reads and runs: the Common Law (core, index, topic files, proposed rulings), the milestone weights, PERCYs v4, the simulator and two helper scripts         |
+| `upstream/`                                            | The files as Scott released them, with `SHA256SUMS`: the bundle zip, and the four files linked from the post (skill, milestones spreadsheet, PERCYs v3.7, Common Law)      |
+| `prompts/`                                             | Scott's prompts from the post, written for the 1 November release                                                                                                          |
+| `.claude-plugin/marketplace.json`                      | Added here, so Claude Code can install the skill from this repo                                                                                                            |
+| `scripts/update-upstream.py`                           | Downloads the post's files again and unpacks the bundle                                                                                                                    |
 
-The files in `docs/` are generated from `upstream/`; do not edit them by hand.
+`bundle/` is unpacked from the zip; do not edit it by hand.
 
 ## Running it
 
-Scott's instructions, using this repo:
+Scott wrote the skill for Claude with a claude.ai Project. His instructions, from [`bundle/README.md`](bundle/README.md):
 
-1. Install the skill. In Claude Code:
+1. Upload the files under `bundle/claude/` to a Project so that they keep their paths (for example `claude/common_law_core.md`).
+2. Add [`SKILL.md`](bundle/skills/grant-adversarial-estimate-v2/SKILL.md) as a skill.
+3. Ask Claude to run the Autograntor on an application.
+
+### In Claude Code
+
+Without a Project, Scott's advice is to put the `claude/` folder in the working directory and tell the coordinator to read the standard documents locally instead of with `project_read`. With this repo:
+
+1. Clone the repo, then install the skill in Claude Code:
    ```
    /plugin marketplace add benthamite/autograntor
    /plugin install grant-adversarial-estimate-v2@autograntor
    ```
-   The plugin has no version number, so Claude Code tracks this repo's commits. Run `/plugin marketplace update autograntor` to get the latest. In the Claude apps, give Claude `upstream/autograntor_skill.zip` and ask it to install the skill.
-2. Start a new session with Opus 5.5 at medium effort.
-3. Paste [`prompts/replication.md`](prompts/replication.md) and fill in the grant name and amounts. Attach the milestones spreadsheet, the PERCYs document, the Common Law and the grant proposal (the originals in `upstream/` or the Markdown in `docs/`).
-4. If you have a FutureSearch account connected, append [`prompts/futuresearch-addition.md`](prompts/futuresearch-addition.md).
+   The plugin has no version number, so Claude Code tracks this repo's commits. Run `/plugin marketplace update autograntor` to get the latest.
+2. Start Claude Code in the clone's `bundle/` folder, so that `claude/` is in the working directory. Copying `bundle/claude/` into the directory you work in does the same.
+3. Ask Claude to run the Autograntor on an application, and say that there is no Project. For example:
+   ```text
+   There is no claude.ai Project here. The standard documents are in claude/ in the working directory: read them with local reads instead of project_read, and save there whatever the skill says to save to the Project.
+   ```
+
+A full run in Claude Code has not been tested from this repo. What has been checked is that the plugin installs, and that `simulate.py`, `mean_range.py` and `fetch_manifund.py` pass the checks in the skill's setup step. The run records the skill saves under `bundle/` (briefs, ledgers, reports) are git-ignored, because they hold applicant information.
+
+The skill needs:
+
+- Python 3 with numpy, for `simulate.py`.
+- Subagents on three models: a Sonnet pre-pass, an Opus estimator, and a Fable estimator and judge.
+- Optionally, a connected [FutureSearch](https://futuresearch.ai/) account. The skill asks it for at most four forecasts per grant.
+
+Scott's Lightcone Commons connector is not included. Without it, give the application text to the pre-pass directly.
 
 Scott asks people to send him their reports, especially unusual behavior or insane results. He also warns that using the milestones unmodified means adopting his worldview. He says the system is not set up for anything other than standard AI safety grants.
 
-### Reference results from the post
+## What changed since the post
+
+[`bundle/CHANGELOG.md`](bundle/CHANGELOG.md) is Scott's full list. The main changes:
+
+- **Money and funging.** The price of money rose from 20 to 50 points per $1M. Money that a grant displaces from other funders is now valued by funder tier (ruling CL-91). Every grant gets two values, a base value and a with-funging value, and the with-funging value is the headline.
+- **PERCYs v4** replaces v3.7. The weights are the same; the structure is new.
+- **Milestone prices.** Career entry is priced in three tiers by the entrant's record. Write-ups, venue acceptance and uptake by safety teams have new prices.
+- **Workflow.** The skill has prepare and score modes, splits each ask into tranches to value marginal dollars, reports a range on the mean and saves a record of each run.
+- **Rulings.** Eleven new Proposed rulings, CL-92 to CL-102.
+
+Section 8 of the changelog lists known issues: duplicate ruling numbers among the October proposed files, a ruling index that stops at CL-83, and some AI-written wording and figures that have not been reviewed. It also lists what the bundle leaves out: grant reports, briefs and ledgers, the Lightcone Commons connector, the superseded v1 skill and PERCYs v3.7.
+
+## Results reported in the post
+
+These come from the 1 November version. The bundle prices money and persuasion differently, so do not expect its results to match them.
 
 | Grant                                                                                                                                            |  Size | Mean | Median | P10 | P90 | P(negative) | Points per $1M |
 |:-------------------------------------------------------------------------------------------------------------------------------------------------|------:|-----:|-------:|----:|----:|------------:|---------------:|
@@ -56,21 +93,18 @@ An earlier medium-effort Doom Debates run gave a mean of 67, median 49, P10 −1
 
 According to Scott, a typical high-effort run takes 20–60 minutes. It costs about $20 in API credit, or about 30% of a Claude Max five-hour limit.
 
-## Gaps between the skill and the released files
+## The 1 November release
 
-The skill was written for Scott's own setup, so several things it relies on are missing from the release. Expect the model to work around them. The replication prompt hints at this: "You're not currently in communication with the main project".
+`upstream/` keeps the four files linked from the post. The skill of that date cannot run as written, because it relies on files that were not released with it: the simulator, the split Common Law and the milestone files. The bundle has all of them, in their current versions. Tag [`0.1.0`](https://github.com/benthamite/autograntor/tree/0.1.0) of this repo has that release, with Markdown versions of its documents.
 
-- **No claude.ai Project.** The skill stages its documents from a claude.ai Project (`project_info`, `project_read`, `project_write`). Its instructions say to stop and ask for the Project if there is no access.
-- **Files that were not released:** `simulate.py` and `ledger_template.csv` (the ledger format and Monte Carlo simulator every agent is told to run), `common_law_core.md`, `common_law_index.md`, `common_law_topics/*.md`, `common_law_proposed/`, `milestones_weights.md` and `milestones_added.md`. `PERCYs_v3.7_compact.md` corresponds to the released PERCYs document.
-- **An older Common Law.** The post labels the file "Common Law 10-30-26", but the document itself is version 2026-10-18.2, with rulings CL-1 to CL-62. The skill expects a frozen file with CL-1 to CL-83, and the sample runs cite rulings up to CL-89 and Common Law 2026-10-20.1.
-- **No Lightcone Commons access.** The skill can read Lightcone Commons applications, evaluator notes and interview transcripts through an access skill, which is not public.
-- **A spreadsheet error.** The "% of Plan A" column on the spreadsheet's `Ranked` sheet shows `#NAME?`, because its formula refers to `#ref!`. `docs/milestones.md` takes its values from the `All entries` sheet instead.
+`prompts/` has Scott's replication prompt from the post, his optional FutureSearch paragraph and the prompt he uses himself. They were written for the 1 November release. The replication prompt tells the model to assume that nobody else would fund the grant and not to worry about the replacement value of money. That conflicts with the bundle's funging rules, and the skill gives the user's prompt priority over the Common Law. The bundle's skill also has its own FutureSearch rules.
 
 ## Updating the mirror
 
 ```
 uv run scripts/update-upstream.py
+git status
 git diff
 ```
 
-The script downloads Scott's four files again, rewrites `upstream/SHA256SUMS`, unpacks the skill zip and regenerates `docs/`, so any change in `git diff` is a change Scott made. It needs `pandoc` and fails if the zip's contents change shape.
+The script downloads the four files linked from the post, rewrites `upstream/SHA256SUMS` and unpacks the bundle zip into `bundle/`, so any change it produces is a change Scott made. The bundle is not hosted anywhere. When Scott sends a newer one, put its zip in `upstream/`, delete the old one, set `BUNDLE` in the script and run it.

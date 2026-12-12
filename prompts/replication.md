@@ -4,6 +4,8 @@ From "Instructions for replicating/testing this" in [Towards the Autograntor](ht
 
 For FutureSearch calls, append [`futuresearch-addition.md`](futuresearch-addition.md).
 
+This prompt was written for the release of 1 November 2026. It tells the model not to worry about the replacement value of money, which conflicts with the funging rules (CL-91) in the current bundle. See the [README](../README.md) for how to run the bundle.
+
 ```text
 I would like your help with AI safety grantmaking, using a specific grant forecasting system. I've attached four related documents:
 

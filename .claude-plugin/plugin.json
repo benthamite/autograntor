@@ -1,1 +1,0 @@
-{"name": "grant-adversarial-estimate-v2", "description": "Score a grant in Autograntor utility units with a structural pre-pass, two estimators, an adaptive critique round and a judge. Use instead of grant-adversarial-estimate: the coordinator stages Project docs locally, ledgers go through simulate.py, Proposed rulings go to per-run files."}

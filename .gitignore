@@ -1,6 +1,13 @@
 # Override the global gitignore (.claude*) so the plugin manifests are tracked.
 !.claude-plugin/
 
+# Records that a run of the skill writes when it is started in bundle/. They
+# hold applicant information, and this repo is public.
+/bundle/grant_eval/
+/bundle/claude/briefs/
+/bundle/claude/ledgers/
+/bundle/claude/*_grant_forecast_*.md
+
 # Local agent notes and session logs (this repo is public).
 /logs/
 /CLAUDE.md

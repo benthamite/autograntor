@@ -4,12 +4,12 @@
     "name": "benthamite"
   },
   "metadata": {
-    "description": "Unofficial mirror of Scott Alexander's Autograntor skill, from \"Towards the Autograntor\" (LessWrong, 2026-11-01)."
+    "description": "Unofficial mirror of Scott Alexander's Autograntor: the skill and its standard documents, from his bundle of 2026-12-11."
   },
   "plugins": [
     {
       "name": "grant-adversarial-estimate-v2",
-      "source": "./",
+      "source": "./bundle",
       "description": "Scott Alexander's Autograntor skill: scores an AI safety grant in utility points with a pre-pass, two independent estimators, an optional critique round and a judge."
     }
   ]
